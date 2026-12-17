@@ -1,0 +1,32 @@
+# QA scripts
+- `seed-hbt.ts` is idempotent; test accounts get random passwords each run.
+- Suites (service-role env, HBT-only self-cleaning fixtures, never real GHL/AI): `qa-seed-validate.ts` (access/RLS), `qa-ghl.ts`, `qa-booking.ts`, `qa-workshop.ts`, `qa-mend.ts`, `qa-round4.ts` (lots, no-shows, reminder, attendance, consent, avatars).
+- Staff fixtures must call `elevate()` from `qa-mfa.ts` (TOTP → aal2); admin/partner privileges require a verified session in the database.
+- Fixture emails use `qa-…@hbt.example`; audit rows they cause are auto-flagged `is_test` (append-only, never deleted).
+- `qa-client-round.ts` verifies waiting-list ownership, uniqueness, note limits, mock notifications, seven-day reset, file retrieval and signed URL access; browser fixtures are removed with `cleanup` after the browser script finishes.
+- `qa-team.ts`: Admin → Team safeguards (aal2 gate, promote/demote, self/owner guard, invite expiry, rate limit, sign-out on removal).
+- `qa-signup.ts`: public sign-up (gate toggle/honeypot/rate limits, confirmation, free-tier provisioning, duplicate email, portal_signup outbox + audit).
+- `qa-widget.ts`: public website widget (origin/key rejection, on/off switch, free-question gate, lead gate + outbox + honeypot, rate limits, deletion requests, retention, visitor→member linking, RLS, script size). Runs against the dev server; gated/capped sessions return before the AI model.
+
+- `qa-widget-browser.py`: shadow-DOM markdown/XSS, gate/handoff/banner, 360/390/desktop expand continuation, verified-member history isolation and deletion; deterministic response, disposable fixtures, screenshots under /tmp/browser.
+
+- `qa-free-tools.ts`: public intake links, exact quiz bands, origin and hashed IP/email caps, no tokens for existing members/staff, private drafts/results and aggregate-only admin access; deprecated `starve-the-affair` alias → `first-steps` with warning log; all fixtures removed, no live GHL/mail.
+- Free Tools browser QA: run `bun scripts/qa-free-tools-browser-fixtures.ts`, `python3 scripts/qa-free-tools-browser.py`, then fixtures script with `cleanup`; sessions/screenshots stay under /tmp/browser/free-tools.
+- `qa-portal-quizzes.ts`: all-member resource/PDF/draft access without claims, strict scoring and tag parity, private history and aal2-only editable questions; restores content/settings and removes all disposable fixtures.
+- `qa-guide-tiers.ts`: Healing Guide tiers — widget public-only, free member public+members with nudge (never paid text), entitled member gets product text, admin preview, file-chip tier rule, toggle; synthetic embeddings, no AI.
+- Lesson editor: `qa-lesson-content.test.ts` (paragraph conversion, safe links, link-name default, Loom/YouTube/Vimeo embeds); browser fixtures `qa-lesson-editor-fixtures.ts` (create, then `cleanup`; cleanup also empties the lesson's storage folder). `qa-lesson-media.test.ts`: image src allowlist/signing, audio 200 MB and 2 GB caps, allowed types.
+- `qa-copy.ts`: fails on any em dash in src, the podcast seed or DB-seeded copy, any 2008 founding year, and wrong per-date workshop lengths (read-only).
+- `qa-free-tools-content.ts`: approved bodies for all five resources (no dashes, CTA, stable draft ids), 7 draft quiz result copies, own-outcome RLS, private drafts, `is_test` intake has no side effects. Content source: `free-tools-content.py` + `seed-free-tools-content.ts`.
+- `qa-programs.ts` (nested bundle, course, group, credits, cycle/badge guards, archive, revoke) + `qa-programs.test.ts` (prices, plans, bullets, nesting); browser fixtures `qa-programs-browser-fixtures.ts` (then `cleanup`).
+- `qa-workshops.ts` (seats, formats, windows, move, cancel-not-delete, existing dates untouched) + `qa-workshops.test.ts`; browser fixtures `qa-workshops-browser-fixtures.ts` (then `cleanup`); fixture emails never receive the cancellation email.
+- `qa-guide-pdf-prod.test.ts`: run after `bunx vite build`; extracts a text PDF and an image-only PDF through the production server bundle (no pdf.js worker).
+- `qa-free-tools-all-five.ts`: one opt-in grants all five, new members auto-granted, signed PDFs member-only, allowed origins; writes the embed snippet test page for /tmp/browser/ft5.
+- `qa-quiz-widget.ts`: website quiz widget (origin gate, no scoring data exposed, server scoring overrides tampered results, safety flag, /results redirects, all-five grant, GHL tag).
+- `qa-therapist-pricing.test.ts` (bundle math per therapist) + `qa-therapist-credits.ts` (therapist-locked booking, legacy any-therapist credits, program grants create Brad/Stephanie lots; self-cleaning).
+- `qa-session-types.ts`: type-locked booking, legacy lots Standard-only, team-scheduled task booked as 2 appointments on different days against one lot with price split and 60% payroll, typed program grants; self-cleaning.
+- `qa-ghl-calendars.ts`: auto-created GHL calendars per session type against a mocked GHL fetch (missing GHL user / missing calendars.write errors, copied Standard settings, minutes update, disable-not-delete); self-cleaning.
+- `qa-guide-jobs.test.ts` and `qa-guide-media.test.ts`: text-only DOCX, eight-chunk atomic checkpoints, ten-minute stale recovery, single-flight locks, private ninety-second transcription, and range-only media remuxing; synthetic AI and disposable source cleanup.
+- `qa-workshop-website.test.ts` / `qa-workshop-cache.test.ts`: public schedule labels, scarcity, private-field projection and narrowly scoped cache exception. `qa-workshop-website.ts` creates a disposable published workshop and verifies origin/future/privacy gates; run with `cleanup` after website browser QA.
+- `qa-workshop-widget-browser.py`: delayed insertion, one-request caching, manual refresh, select formats/disabled dates, hidden-label and framework change events, preserved failure options; run after website fixtures and clean them afterward.
+- `qa-workshop-registration.test.ts` and `qa-workshop-registration.ts`: local midnight, default/explicit cutoff, started-date exclusion and website/booking parity; the test file also pins the admin rule note, open-until copy and date status badges; browser check uses relative-date plus Workshops auth fixtures, then cleans both.
+- `qa-contacts-uploads-guide.test.ts`: required US phone (+1 normalization, intake rejects blank), two-skip phone prompt, three-at-a-time upload tray, Guide failing/credit reasons, GHL upsert email→phone→create without replacing another email (mocked client).

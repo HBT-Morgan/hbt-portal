@@ -1,0 +1,1 @@
+ALTER FUNCTION public.public_workshop_dates(text,text) STRICT;

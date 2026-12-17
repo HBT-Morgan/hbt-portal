@@ -1,0 +1,2 @@
+ALTER TABLE public.session_pricing ADD COLUMN IF NOT EXISTS stripe_checkout_enabled boolean NOT NULL DEFAULT false;
+COMMENT ON COLUMN public.session_pricing.stripe_checkout_enabled IS 'Feature flag: when false members use legacy GHL checkout links and Stripe checkout is refused server-side.';

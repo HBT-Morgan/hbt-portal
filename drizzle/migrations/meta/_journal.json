@@ -1,0 +1,454 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1790693937213,
+      "tag": "0000_course_portal_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790694924728,
+      "tag": "0001_lock_self_claim",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790695042798,
+      "tag": "0002_restrict_member_insert",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1790695881479,
+      "tag": "0003_organization_domains_branding",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1790891273116,
+      "tag": "0004_hbt_phase1_modules_entitlements_downloads_podcast",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1790891636848,
+      "tag": "0005_module_entitlement_setting_rpc",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1790893466286,
+      "tag": "0006_ghl_foundation_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1790898513098,
+      "tag": "0007_offers_booking_payroll",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1790899228325,
+      "tag": "0008_protect_event_join_url",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1790901737492,
+      "tag": "0009_workshop_mend_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1790901806097,
+      "tag": "0010_mend_source_storage_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1790902390830,
+      "tag": "0011_fix_mend_child_trigger",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1790948406436,
+      "tag": "0012_credits_noshow_workshop_mendchat_support",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1790951109831,
+      "tag": "0013_add_mend_custom_icon",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1790956662251,
+      "tag": "0014_partners_security_audit",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1790957568091,
+      "tag": "0015_harden_function_execute",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1790957583827,
+      "tag": "0016_regrant_delete_test_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1790957664602,
+      "tag": "0017_orgs_signed_in_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1790960284826,
+      "tag": "0018_mfa_aal2_throttle_jobs_audit_test",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1790960301879,
+      "tag": "0019_enable_scheduler",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1790960335570,
+      "tag": "0020_ghl_outbox_wake_on_enqueue",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1790960677625,
+      "tag": "0021_profile_view_requires_mfa_for_staff",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1791556884003,
+      "tag": "0022_admin_team",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1791558522391,
+      "tag": "0023_restrict_org_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1792679227962,
+      "tag": "0024_public_signup",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1792680539198,
+      "tag": "0025_healing_guide_website_widget",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1792683632783,
+      "tag": "0026_widget_full_page_and_handoff",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1792690221258,
+      "tag": "0027_free_tools_private_resources",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1792690286520,
+      "tag": "0028_free_tools_storage_and_staff_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1792691160113,
+      "tag": "0029_free_tools_consent_and_delivery_retention",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1792692623598,
+      "tag": "0030_member_free_resources_portal_quizzes",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1792784152553,
+      "tag": "0031_workshop_prework_checklist",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1792786951939,
+      "tag": "0032_guide_files_and_session_waitlist",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1792787195901,
+      "tag": "0033_waitlist_slot_open_hooks",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1792788168872,
+      "tag": "0034_waitlist_recipient_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1792793287681,
+      "tag": "0035_staff_session_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1793304796036,
+      "tag": "0036_stripe_checkout",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1793305296271,
+      "tag": "0037_stripe_access_source",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1793308201173,
+      "tag": "0038_free_tools_first_steps_and_seed",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1793308271017,
+      "tag": "0039_stripe_checkout_flag",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1793308394302,
+      "tag": "0040_audit_session_pricing",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1793308419417,
+      "tag": "0041_audit_stripe_checkout_flag",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1793308507969,
+      "tag": "0042_resource_drafts_first_steps_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1793907862625,
+      "tag": "0043_guide_audience_tiers",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1794510707389,
+      "tag": "0044_workshop_date_schedule",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1794514246344,
+      "tag": "0045_quiz_result_draft_flag",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1794516118068,
+      "tag": "0046_lesson_media",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1794516133873,
+      "tag": "0047_lesson_files_allowed_types",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1794519149582,
+      "tag": "0048_programs_catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1794520053482,
+      "tag": "0049_workshops_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1794520622354,
+      "tag": "0050_workshops_column_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1795107118555,
+      "tag": "0051_guide_bulk_import",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1795109481433,
+      "tag": "0052_free_tools_all_five",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1795113208053,
+      "tag": "0053_therapist_session_pricing",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1795120683821,
+      "tag": "0054_guide_ocr_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1795194601283,
+      "tag": "0055_therapist_session_types",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1795195112828,
+      "tag": "0056_block_self_booking_team_types",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1795195272169,
+      "tag": "0057_session_type_auto_calendar",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1795378973237,
+      "tag": "0058_guide_resumable_file_jobs",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1795379686969,
+      "tag": "0059_guide_file_queue_circuit_breaker",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1795380062763,
+      "tag": "0060_public_workshop_date_projection",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1795380202721,
+      "tag": "0061_public_workshop_null_input_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1795384664314,
+      "tag": "0062_workshop_registration_local_cutoff",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1796138315375,
+      "tag": "0063_guide_health_and_phone_prompt",
+      "breakpoints": true
+    }
+  ]
+}

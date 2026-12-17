@@ -1,0 +1,210 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-from: var(--navy-from);
+  --color-navy-to: var(--navy-to);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-hover: var(--terracotta-hover);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-on-dark-subtle: var(--on-dark-subtle);
+  --color-row-active: var(--row-active);
+  --color-row-hover: var(--row-hover);
+  --font-sans: var(--app-font-sans);
+  --font-display: var(--app-font-display);
+}
+
+@layer components {
+  .mobile-more-link { @apply flex items-center gap-3 rounded-lg border bg-card p-4 text-left text-sm font-medium; }
+  .mobile-more-link svg { @apply h-5 w-5 text-primary; }
+  /* Lesson written content (member page + editor) */
+  .lesson-prose { @apply font-sans text-base leading-relaxed text-foreground; }
+  .lesson-prose > * + * { @apply mt-4; }
+  .lesson-prose h2 { @apply font-display text-2xl font-semibold mt-8; }
+  .lesson-prose h3 { @apply font-display text-xl font-semibold mt-6; }
+  .lesson-prose ul { @apply list-disc pl-6; }
+  .lesson-prose ol { @apply list-decimal pl-6; }
+  .lesson-prose li + li { @apply mt-1; }
+  .lesson-prose li > p { @apply m-0; }
+  .lesson-prose a { @apply text-terracotta underline underline-offset-2 hover:text-terracotta-hover; }
+  .lesson-prose blockquote { @apply border-l-4 border-terracotta/60 pl-4 font-display text-lg italic text-muted-foreground; }
+  .lesson-prose strong { @apply font-semibold; }
+  .lesson-prose img { @apply block h-auto max-w-full rounded-lg; }
+  .lesson-prose figure { @apply my-6 max-w-full; }
+  .lesson-prose figcaption { @apply mt-2 text-sm text-muted-foreground; }
+  .lesson-prose .ProseMirror-selectednode img { @apply ring-2 ring-ring; }
+}
+
+:root {
+  /* HBT brand (source: approved Podcast Library design) */
+  --radius: 0.75rem;
+  --background: #f7f4ee;
+  --foreground: #232742;
+  --card: #ffffff;
+  --card-foreground: #232742;
+  --popover: #ffffff;
+  --popover-foreground: #232742;
+  --primary: #232742;
+  --primary-foreground: #ffffff;
+  --secondary: #f1ece2;
+  --secondary-foreground: #232742;
+  --muted: #f1ece2;
+  --muted-foreground: #55596b;
+  --accent: #faf6ef;
+  --accent-foreground: #232742;
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
+  --success: #3f7d5a;
+  --border: #ece5d8;
+  --input: #e2d9c8;
+  --ring: #c26b3f;
+  --chart-1: #c26b3f;
+  --chart-2: #232742;
+  --chart-3: #c9a978;
+  --chart-4: #55596b;
+  --chart-5: #e93d3d;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #232742;
+  --sidebar-primary: #232742;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #faf6ef;
+  --sidebar-accent-foreground: #232742;
+  --sidebar-border: #ece5d8;
+  --sidebar-ring: #c26b3f;
+
+  --navy: #232742;
+  --navy-deep: #1c2038;
+  --navy-from: #2c3157;
+  --navy-to: #191d34;
+  --gold: #c9a978;
+  --gold-light: #d8b98a;
+  --gold-dark: #b39264;
+  --terracotta: #c26b3f;
+  --terracotta-hover: #ab5a30;
+  --cta: #e93d3d;
+  --cta-hover: #d22f2f;
+  --on-dark: #ffffff;
+  --on-dark-muted: #c3c6d6;
+  --on-dark-subtle: #8f93a8;
+  --row-active: #fbf3ec;
+  --row-hover: #faf6ef;
+
+  --app-font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --app-font-display: "Newsreader", Georgia, serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--app-font-sans);
+  }
+  h1, h2, h3 {
+    font-family: var(--app-font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+}
+
+@media print {
+  body:has(.free-resource-page) header,
+  body:has(.free-resource-page) footer,
+  body:has(.free-resource-page) nav,
+  body:has(.free-resource-page) [data-mend-launcher] { display: none !important; }
+  .free-resource-page { max-width: none; padding: 0; }
+  .free-resource-page textarea { overflow: visible; min-height: 8rem; }
+}
+
+/* Member home (approved design) */
+.home-hero {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--navy) 72%, transparent) 0%, color-mix(in srgb, var(--navy) 90%, transparent) 50%, var(--navy) 100%), var(--home-hero-bg);
+  background-size: cover;
+  background-position: center;
+}
+.home-ws {
+  background-image: linear-gradient(90deg, var(--navy) 0%, var(--navy) 45%, color-mix(in srgb, var(--navy) 72%, transparent) 100%), var(--home-ws-bg);
+  background-size: cover;
+  background-position: right center;
+}
+@media (min-width: 768px) {
+  .home-hero {
+    background-image: linear-gradient(90deg, color-mix(in srgb, var(--navy) 72%, transparent) 0%, color-mix(in srgb, var(--navy) 80%, transparent) 45%, color-mix(in srgb, var(--navy) 97%, transparent) 70%, var(--navy) 100%), var(--home-hero-bg);
+  }
+}
+@keyframes homePulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--terracotta) 45%, transparent); }
+  70% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--terracotta) 0%, transparent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-pulse { animation: homePulse 2.4s ease-out infinite; }
+}

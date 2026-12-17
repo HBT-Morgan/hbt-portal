@@ -1,0 +1,1 @@
+GRANT EXECUTE ON FUNCTION public.delete_test_data(uuid) TO authenticated;

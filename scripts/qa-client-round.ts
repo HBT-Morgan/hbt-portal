@@ -1,0 +1,47 @@
+import { createClient } from '@supabase/supabase-js';
+import { randomBytes } from 'node:crypto';
+import { mkdirSync,writeFileSync,readFileSync } from 'node:fs';
+import { jsPDF } from 'jspdf';
+import { elevate } from './qa-mfa';
+import { notifyWaitlist } from '../src/lib/scheduling/waitlist.server';
+const url=process.env['SUPABASE_URL'];const key=process.env['SUPABASE_SERVICE_ROLE_KEY'];const anon=process.env['VITE_SUPABASE_PUBLISHABLE_KEY']??process.env['SUPABASE_PUBLISHABLE_KEY'];
+if(!url||!key||!anon)throw new Error('QA access unavailable');
+const admin=createClient(url,key,{auth:{persistSession:false}});const file='/tmp/browser/client-round/fixtures.json';mkdirSync('/tmp/browser/client-round',{recursive:true});
+const tag=randomBytes(5).toString('hex'),password=randomBytes(20).toString('hex')+'Aa1!';const users:string[]=[];
+async function cleanup(d:any){if(d.source)await admin.from('mend_sources').delete().eq('id',d.source);if(d.path)await admin.storage.from('knowledge-files').remove([d.path]);if(d.therapist)await admin.from('therapists').delete().eq('id',d.therapist);if(d.users?.length){await admin.from('session_waitlist').delete().in('member_id',d.users);await admin.from('ghl_outbox').delete().in('user_id',d.users);await admin.from('mend_threads').delete().in('user_id',d.users);await admin.from('org_members').delete().in('user_id',d.users);await admin.from('profiles').delete().in('id',d.users);for(const id of d.users)await admin.auth.admin.deleteUser(id);}}
+if(process.argv[2]==='cleanup'){await cleanup(JSON.parse(readFileSync(file,'utf8')));console.log('Disposable fixtures removed');process.exit(0);}
+const {data:org}=await admin.from('organizations').select('id').eq('slug','healing-broken-trust').single();if(!org)throw new Error('HBT missing');
+const fixtures:any={users};const checks:[string,boolean][]=[];const check=(n:string,ok:boolean)=>{checks.push([n,ok]);console.log(`${ok?'PASS':'FAIL'} ${n}`);};
+async function user(label:string,staff=false,member=true){const email=`qa-round-${label}-${tag}@hbt.example`;const {data,error}=await admin.auth.admin.createUser({email,password,email_confirm:true});if(error||!data.user)throw error;const id=data.user.id;users.push(id);await admin.from('profiles').upsert({id,email,first_name:'Alex'});if(member)await admin.from('org_members').insert({org_id:org.id,user_id:id,role:staff?'client_admin':'member'});const client=createClient(url,anon,{auth:{persistSession:false}});await client.auth.signInWithPassword({email,password});if(staff)await elevate(client);return {id,client,session:(await client.auth.getSession()).data.session};}
+try{
+ const member=await user('member');const other=await user('other');const staff=await user('admin',true);const therapist=await user('therapist',false,false);
+ const t=await admin.from('therapists').insert({org_id:org.id,display_name:`QA Therapist ${tag}`,user_id:therapist.id,is_mock:true,active:true,weekly_hours:{},timezone:'America/New_York'}).select('id').single();if(!t.data)throw t.error;fixtures.therapist=t.data.id;await elevate(therapist.client);
+ await admin.from('profiles').update({preferred_therapist_id:t.data.id}).eq('id',member.id);
+ const w=await admin.from('session_waitlist').insert({org_id:org.id,member_id:member.id,therapist_id:t.data.id,preferred_days:[1,2],preferred_times:['morning'],note:'Scheduling only'}).select('id').single();if(!w.data)throw w.error;
+ check('one active entry per member and therapist',!!(await admin.from('session_waitlist').insert({org_id:org.id,member_id:member.id,therapist_id:t.data.id})).error);
+ check('member reads own queue',!!(await member.client.from('session_waitlist').select('id').eq('id',w.data.id).maybeSingle()).data);
+ check('other member cannot read queue',!(await other.client.from('session_waitlist').select('id').eq('id',w.data.id).maybeSingle()).data);
+ check('signed-out cannot read queue',!(await createClient(url,anon).from('session_waitlist').select('id').eq('id',w.data.id).maybeSingle()).data);
+ const queue=await therapist.client.rpc('therapist_waitlist');check('therapist sees minimum necessary queue',!!queue.data?.some(r=>r.id===w.data.id)&&!Object.keys(queue.data?.[0]??{}).some(k=>['note','email','member_id'].includes(k)));
+ await member.client.from('session_waitlist').update({status:'booked'}).eq('id',w.data.id);check('member cannot write status directly',(await admin.from('session_waitlist').select('status').eq('id',w.data.id).single()).data?.status==='waiting');
+ check('note max 200 characters',!!(await admin.from('session_waitlist').insert({org_id:org.id,member_id:other.id,therapist_id:t.data.id,note:'x'.repeat(201)})).error);
+ check('waiting list join has GHL event',!!(await admin.from('ghl_outbox').select('id').eq('user_id',member.id).eq('event','session_waitlist_joined').maybeSingle()).data);
+ await admin.from('therapists').update({weekly_hours:{'1':[['09:00','17:00']],'2':[['09:00','17:00']],'3':[['09:00','17:00']],'4':[['09:00','17:00']],'5':[['09:00','17:00']]}}).eq('id',t.data.id);
+ let sent=0;const notified=await notifyWaitlist(admin,t.data.id,async()=>{sent++;});check('mock availability sends notification without real email',notified.notified===1&&sent===1);
+ await admin.from('session_waitlist').update({notified_at:new Date(Date.now()-8*86400e3).toISOString()}).eq('id',w.data.id);await admin.rpc('reset_waitlist_notifications');check('notified older than 7 days returns to waiting',(await admin.from('session_waitlist').select('status').eq('id',w.data.id).single()).data?.status==='waiting');
+ await admin.from('session_waitlist').update({status:'cancelled'}).eq('id',w.data.id);check('leaving emits removal tag event',!!(await admin.from('ghl_outbox').select('id').eq('user_id',member.id).eq('event','session_waitlist_removed').maybeSingle()).data);
+ await admin.from('therapists').update({weekly_hours:{}}).eq('id',t.data.id);
+ const pdf=new jsPDF();pdf.text('HBT QA: A steady pause supports a calm conversation. Take a steady pause before responding.',10,20);const bytes=new Uint8Array(pdf.output('arraybuffer'));const path=`${org.id}/qa-${tag}.pdf`;fixtures.path=path;
+ const uploaded=await admin.storage.from('knowledge-files').upload(path,bytes,{contentType:'application/pdf'});if(uploaded.error)throw uploaded.error;
+ const src=await admin.from('mend_sources').insert({org_id:org.id,source_type:'file',audience:'general',title:'Steady pause.pdf',display_title:'Steady pause',file_path:path,file_bucket:'knowledge-files',file_mime:'application/pdf',file_size:bytes.length,members_can_open:true,status:'indexed',chunk_count:1}).select('id').single();if(!src.data)throw src.error;fixtures.source=src.data.id;
+ const vector=Array.from({length:3072},(_,i)=>i===0?1:0);await admin.from('mend_chunks').insert({org_id:org.id,source_id:src.data.id,chunk_index:0,content:'A steady pause supports a calm conversation.',embedding:JSON.stringify(vector)});
+ const matches=await admin.rpc('match_mend_chunks',{_org:org.id,_embedding:JSON.stringify(vector),_count:8});check('matching retrieval returns PDF source',!!matches.data?.some(r=>r.source_id===src.data.id));
+ const settings=await admin.from('mend_settings').select('privacy_version').eq('org_id',org.id).single();await member.client.from('mend_consents').insert({org_id:org.id,user_id:member.id,version:settings.data?.privacy_version??1});
+ const thread=await member.client.from('mend_threads').insert({org_id:org.id,user_id:member.id,title:'QA source document'}).select('id').single();if(!thread.data)throw thread.error;fixtures.thread=thread.data.id;
+ await admin.from('mend_messages').insert({org_id:org.id,thread_id:thread.data.id,user_id:member.id,role:'assistant',content:'A steady pause supports a calm conversation. I’ve linked the guide below.',sources:[{sourceId:src.data.id,title:'Steady pause',type:'file',mime:'application/pdf',openable:true}]});
+ const headers={'content-type':'application/json',Authorization:`Bearer ${member.session?.access_token}`};const response=await fetch('http://localhost:8080/api/public/guide/file',{method:'POST',headers,body:JSON.stringify({id:src.data.id})});check('member can request signed document URL',response.status===200);const result=await response.json();check('signed document URL returns 200',(await fetch(result.url)).status===200);
+ check('signed-out document request returns 403',(await fetch('http://localhost:8080/api/public/guide/file',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:src.data.id})})).status===403);
+ await admin.from('mend_sources').update({members_can_open:false}).eq('id',src.data.id);check('disabled file refuses member URL',(await fetch('http://localhost:8080/api/public/guide/file',{method:'POST',headers,body:JSON.stringify({id:src.data.id})})).status===403);await admin.from('mend_sources').update({members_can_open:true}).eq('id',src.data.id);
+ fixtures.member=member.session;fixtures.admin=staff.session;fixtures.therapistSession=(await therapist.client.auth.getSession()).data.session;fixtures.storageKey=`sb-${new URL(url).hostname.split('.')[0]}-auth-token`;
+ writeFileSync(file,JSON.stringify(fixtures),{mode:0o600});check('all checks pass',checks.every(c=>c[1]));if(checks.some(c=>!c[1]))throw new Error('QA checks failed');if(process.argv[2]!=='browser')await cleanup(fixtures);console.log(`${checks.length} checks passed; ${process.argv[2]==='browser'?'browser fixtures ready':'fixtures removed'}`);
+}catch(error){await cleanup(fixtures);throw error;}

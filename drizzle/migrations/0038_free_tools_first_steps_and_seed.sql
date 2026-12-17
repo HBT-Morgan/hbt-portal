@@ -1,0 +1,18 @@
+ALTER TABLE public.resource_access DROP CONSTRAINT IF EXISTS resource_access_resource_slug_check;
+UPDATE public.resource_access SET resource_slug='first-steps' WHERE resource_slug='starve-the-affair';
+UPDATE public.resource_drafts SET resource_slug='first-steps' WHERE resource_slug='starve-the-affair';
+UPDATE public.resource_assets SET slug='first-steps' WHERE slug='starve-the-affair' AND NOT EXISTS (SELECT 1 FROM public.resource_assets WHERE slug='first-steps');
+ALTER TABLE public.resource_access ADD CONSTRAINT resource_access_resource_slug_check CHECK (resource_slug = ANY (ARRAY['apology-template','affair-partner-letter','21-things','first-steps','talking-to-children']));
+INSERT INTO public.resource_assets (slug, org_id, title, intro, body)
+SELECT v.slug, o.id, v.title, v.intro, v.body::jsonb FROM public.organizations o,
+(VALUES
+('apology-template','Template to Apologize Effectively','Apologies are hard, especially when you''re hurting. This template gives you a place to begin: three parts, each with a model statement and space to make it your own.',
+ '[{"title":"Elements of a good apology","text":"1. Take responsibility for what is yours\n2. Acknowledge their hurt\n3. Don''t make excuses, even if there are good ones"},{"title":"Part 1","model":"I need to say this clearly: I hurt you. I lied. I hid things. I broke the trust and safety in our relationship.","prompt":"How might you say this in your own words?"},{"title":"Part 2","model":"You did not deserve that. I can see how this has affected your sense of reality, peace, confidence, and ability to feel safe with me.","prompt":"How might you say this in your own words?"},{"title":"Part 3","prompt":"How might you say this in your own words?"}]'),
+('affair-partner-letter','Ready-to-Send Letter to the Affair Partner','This template removes the guesswork and stress. Read it, make it yours, sign your name, and send it.',
+ '[{"kind":"disclaimer","title":"Please read first","text":"Use this letter at your own risk. This letter template is not legal advice or mental-health advice specific to your situation. We are not engaging in a therapy relationship with you through your use of this content. Sometimes affair partners can become violent. Use this at your own discretion."},{"kind":"subject","text":"Closing This Chapter and Moving Forward"},{"kind":"letter","title":"Your letter","text":"[Affair Partner''s Name], I''m writing this because I need to end our relationship completely and make it clear that this is the last time we''ll communicate. My decision is final—I''m choosing my spouse and my marriage, not out of duty, but because I love my spouse and want to heal what we have together."}]'),
+('21-things','21 Things the Unfaithful Partner Wants to Say (But Can''t)','It''s hard to communicate after infidelity. Here are 21 things unfaithful partners want to say to their hurt spouse but don''t yet have the words or confidence for.','[{"text":"Content coming soon"}]'),
+('talking-to-children','First Steps to Protecting Your Kids From the Affair','You are not betraying your children by keeping this from them — you''re protecting them. Here''s how to decide when to share, and how to answer their questions in the meantime.','[{"text":"Content coming soon"}]'),
+('first-steps','First Steps to Healing Broken Trust: The Missing Pieces Keeping You Stuck','Still stuck 2, 5, or 20 years later despite everything you''ve read and listened to? This guide reveals the four pieces most people miss.','[{"text":"Content coming soon"}]')
+) AS v(slug,title,intro,body)
+WHERE o.slug='healing-broken-trust'
+ON CONFLICT (slug) DO NOTHING;

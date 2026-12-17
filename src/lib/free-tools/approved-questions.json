@@ -1,0 +1,734 @@
+{
+  "emotional-affair-quiz": [
+    {
+      "id": "q1",
+      "text": "I share personal thoughts and feelings with someone outside my relationship that I don't share with my partner.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "I look forward to talking to this person more than my partner.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "I sometimes hide my conversations or interactions with this person from my partner.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "I compare my partner to this person and sometimes feel like my partner falls short.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "I turn to this person for emotional support instead of my partner.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "text": "I dress differently or put extra effort into my appearance when I know I will see this person.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "text": "I have shared personal issues in my relationship with this person.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "text": "I feel like this person understands me better than my partner does.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "text": "I feel guilty or defensive when my partner asks about my relationship with this person.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "text": "I have told myself \"We're just friends\" even though I know there's more to it.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "text": "I feel a stronger emotional connection with this person than with my partner.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "text": "If my partner acted this way with someone else, I would feel uncomfortable or jealous.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "text": "I feel a sense of loss or sadness if I don't hear from this person for a while.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "text": "I hesitate to set boundaries with this person because I don't want to lose them.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "text": "Deep down, I know my partner wouldn't approve of the full extent of my relationship with this person.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "text": "I feel excited or nervous when I know I will see or talk to this person.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "text": "I downplay or avoid mentioning how often I communicate with this person.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "text": "I would feel uncomfortable if my partner read my messages or overheard my conversations with this person.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "text": "I think about this person when I'm with my partner.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "text": "I hide or minimize my emotional connection with this person if my partner asks about them.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "text": "I find myself making excuses to see or communicate with this person.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "text": "I fantasize about being in a romantic or physical relationship with this person.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "text": "I have deleted messages or hidden interactions with this person from my partner.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "text": "I would feel embarrassed if my partner saw how I interact with this person.",
+      "role": "score",
+      "options": [
+        {
+          "value": "true",
+          "label": "True",
+          "meaning": "true"
+        },
+        {
+          "value": "false",
+          "label": "False",
+          "meaning": "false"
+        }
+      ]
+    }
+  ],
+  "communication-quiz": [
+    {
+      "id": "q1",
+      "text": "How do you handle conflict? I...",
+      "role": "self",
+      "options": [
+        {
+          "value": "withdraw",
+          "label": "Run from it",
+          "meaning": "withdraw"
+        },
+        {
+          "value": "pursue",
+          "label": "Handle it head on",
+          "meaning": "pursue"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "How does your spouse handle conflict? My spouse typically...",
+      "role": "spouse",
+      "options": [
+        {
+          "value": "withdraw",
+          "label": "Runs from it",
+          "meaning": "withdraw"
+        },
+        {
+          "value": "pursue",
+          "label": "Deals with it directly",
+          "meaning": "pursue"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "Think of a time when you had an argument about the affair. Who approaches the other first after an argument typically?",
+      "role": "other",
+      "options": [
+        {
+          "value": "option-1",
+          "label": "They approach me first usually",
+          "meaning": "none"
+        },
+        {
+          "value": "option-2",
+          "label": "I approach them first usually",
+          "meaning": "none"
+        },
+        {
+          "value": "option-3",
+          "label": "It depends",
+          "meaning": "none"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "Who talks about the problems more currently?",
+      "role": "other",
+      "options": [
+        {
+          "value": "option-1",
+          "label": "They talk about the problems more currently",
+          "meaning": "none"
+        },
+        {
+          "value": "option-2",
+          "label": "I talk more about the problems currently",
+          "meaning": "none"
+        },
+        {
+          "value": "option-3",
+          "label": "We both talk about it currently",
+          "meaning": "none"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "Who had the affair(s)",
+      "role": "other",
+      "options": [
+        {
+          "value": "option-1",
+          "label": "I had the affair",
+          "meaning": "none"
+        },
+        {
+          "value": "option-2",
+          "label": "They had the affair",
+          "meaning": "none"
+        },
+        {
+          "value": "option-3",
+          "label": "We both had affairs",
+          "meaning": "none"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "text": "How many affairs were there?",
+      "role": "other",
+      "options": [
+        {
+          "value": "option-1",
+          "label": "One affair",
+          "meaning": "none"
+        },
+        {
+          "value": "option-2",
+          "label": "More than one",
+          "meaning": "none"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "text": "What does your conflict look like? Choose the best option.",
+      "role": "other",
+      "options": [
+        {
+          "value": "option-1",
+          "label": "We don't ever fight...never ever...we seem perfect",
+          "meaning": "none"
+        },
+        {
+          "value": "option-2",
+          "label": "We might talk about it...but it doesn't ever seem to get resolved....sometimes we just get quiet or pretend nothing happened.",
+          "meaning": "none"
+        },
+        {
+          "value": "option-3",
+          "label": "We get really loud and sometimes there's screaming and yelling",
+          "meaning": "none"
+        },
+        {
+          "value": "option-4",
+          "label": "Sometimes the cops are called and there are restraining orders placed",
+          "meaning": "none"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "text": "Which feeling listed best matches how you feel in your relationship right now? I feel....",
+      "role": "other",
+      "options": [
+        {
+          "value": "option-1",
+          "label": "Sad",
+          "meaning": "none"
+        },
+        {
+          "value": "option-2",
+          "label": "Hurt",
+          "meaning": "none"
+        },
+        {
+          "value": "option-3",
+          "label": "Afraid",
+          "meaning": "none"
+        },
+        {
+          "value": "option-4",
+          "label": "Not good enough",
+          "meaning": "none"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "text": "How do you share those feelings with your partner? I...",
+      "role": "other",
+      "options": [
+        {
+          "value": "option-1",
+          "label": "Get defensive",
+          "meaning": "none"
+        },
+        {
+          "value": "option-2",
+          "label": "Get angry",
+          "meaning": "none"
+        },
+        {
+          "value": "option-3",
+          "label": "Don't share feelings",
+          "meaning": "none"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "text": "When your partner is upset how do you know? They....",
+      "role": "other",
+      "options": [
+        {
+          "value": "option-1",
+          "label": "Cry",
+          "meaning": "none"
+        },
+        {
+          "value": "option-2",
+          "label": "Get angry",
+          "meaning": "none"
+        },
+        {
+          "value": "option-3",
+          "label": "Hide their feelings",
+          "meaning": "none"
+        },
+        {
+          "value": "option-4",
+          "label": "Do something entirely different",
+          "meaning": "none"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "text": "When your spouse is upset are you able to comfort them?",
+      "role": "other",
+      "options": [
+        {
+          "value": "option-1",
+          "label": "Yes",
+          "meaning": "none"
+        },
+        {
+          "value": "option-2",
+          "label": "No",
+          "meaning": "none"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "text": "When you can't comfort them how does that make you feel? Choose the best option that fits you.",
+      "role": "other",
+      "options": [
+        {
+          "value": "option-1",
+          "label": "Sad",
+          "meaning": "none"
+        },
+        {
+          "value": "option-2",
+          "label": "Hurt",
+          "meaning": "none"
+        },
+        {
+          "value": "option-3",
+          "label": "Afraid",
+          "meaning": "none"
+        },
+        {
+          "value": "option-4",
+          "label": "Not good enough",
+          "meaning": "none"
+        },
+        {
+          "value": "option-5",
+          "label": "Other emotions",
+          "meaning": "none"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "text": "Are you afraid for your life currently? Is your spouse dangerous?",
+      "role": "safety",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes",
+          "meaning": "safety"
+        },
+        {
+          "value": "no",
+          "label": "No",
+          "meaning": "none"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "text": "Do you share those feelings with them?",
+      "role": "other",
+      "options": [
+        {
+          "value": "option-1",
+          "label": "Yes",
+          "meaning": "none"
+        },
+        {
+          "value": "option-2",
+          "label": "No",
+          "meaning": "none"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "text": "Has there been any addiction?",
+      "role": "other",
+      "options": [
+        {
+          "value": "option-1",
+          "label": "Yes",
+          "meaning": "none"
+        },
+        {
+          "value": "option-2",
+          "label": "No",
+          "meaning": "none"
+        }
+      ]
+    }
+  ]
+}

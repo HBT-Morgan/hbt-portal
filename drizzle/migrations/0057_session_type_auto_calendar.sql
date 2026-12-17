@@ -1,0 +1,2 @@
+ALTER TABLE public.therapist_session_types ADD COLUMN IF NOT EXISTS ghl_calendar_auto boolean NOT NULL DEFAULT false;
+ALTER TABLE public.therapist_session_types ADD COLUMN IF NOT EXISTS ghl_calendar_error text;

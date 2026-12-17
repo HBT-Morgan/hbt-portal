@@ -1,0 +1,4 @@
+DROP POLICY IF EXISTS "draft own write" ON public.resource_drafts;
+DROP POLICY IF EXISTS "draft own update" ON public.resource_drafts;
+CREATE POLICY "draft own write" ON public.resource_drafts FOR INSERT TO authenticated WITH CHECK (user_id = auth.uid() AND public.has_free_resources_access(org_id) AND resource_slug = ANY (ARRAY['apology-template','affair-partner-letter','21-things','first-steps','talking-to-children']));
+CREATE POLICY "draft own update" ON public.resource_drafts FOR UPDATE TO authenticated USING (user_id = auth.uid() AND public.has_free_resources_access(org_id)) WITH CHECK (user_id = auth.uid() AND public.has_free_resources_access(org_id) AND resource_slug = ANY (ARRAY['apology-template','affair-partner-letter','21-things','first-steps','talking-to-children']));

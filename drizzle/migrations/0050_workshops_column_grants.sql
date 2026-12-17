@@ -1,0 +1,1 @@
+GRANT SELECT (slug, audience, formats, description_html, venue_name, venue_address, venue_map_url, venue_hotel_url, default_days, default_start_time, default_end_time, default_timezone, capacity_in_person, capacity_virtual, program_only, cover_image_url) ON public.program_events TO authenticated;

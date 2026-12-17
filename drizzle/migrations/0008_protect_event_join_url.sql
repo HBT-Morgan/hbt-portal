@@ -1,0 +1,2 @@
+REVOKE SELECT ON public.program_events FROM authenticated, anon;
+GRANT SELECT (id, org_id, title, kind, format, description, schedule_text, next_starts_at, location, position, published, created_at) ON public.program_events TO authenticated;

@@ -1,0 +1,6 @@
+CREATE FUNCTION public.wake_waitlist_recipient() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN
+ IF NEW.status<>'notified' OR (OLD.status='notified' AND NEW.notified_at IS NOT DISTINCT FROM OLD.notified_at) OR EXISTS(SELECT 1 FROM public.profiles WHERE id=NEW.member_id AND email LIKE 'qa-%@hbt.example') THEN RETURN NEW; END IF;
+ PERFORM net.http_post(url:='https://project--b900c4bc-8481-4c54-a0cb-1c777de91696.lovable.app/api/public/waitlist/notify',headers:=jsonb_build_object('Content-Type','application/json','x-cron-token',(SELECT token FROM private.cron_tokens WHERE name='ghl_outbox')),body:=jsonb_build_object('id',NEW.id,'notifiedAt',NEW.notified_at),timeout_milliseconds:=30000);
+ RETURN NEW; EXCEPTION WHEN OTHERS THEN RETURN NEW; END $$;
+REVOKE ALL ON FUNCTION public.wake_waitlist_recipient() FROM PUBLIC,anon,authenticated;
+CREATE TRIGGER waitlist_recipient_email AFTER UPDATE OF status,notified_at ON public.session_waitlist FOR EACH ROW EXECUTE FUNCTION public.wake_waitlist_recipient();

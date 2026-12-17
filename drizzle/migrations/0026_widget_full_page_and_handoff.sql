@@ -1,0 +1,5 @@
+ALTER TABLE public.guide_widget_settings ADD COLUMN full_page_url text NOT NULL DEFAULT 'https://healingbrokentrust.com/healing-guide';
+ALTER TABLE public.guide_messages ADD COLUMN handoff boolean NOT NULL DEFAULT false;
+CREATE OR REPLACE FUNCTION public.guide_claim_question(_session uuid, _limit integer) RETURNS boolean LANGUAGE sql SECURITY DEFINER SET search_path = public AS $$ WITH claimed AS (UPDATE public.guide_sessions SET question_count = question_count + 1, updated_at = now() WHERE id = _session AND (visitor_id IS NOT NULL OR question_count < _limit) RETURNING id) SELECT EXISTS(SELECT 1 FROM claimed); $$;
+REVOKE ALL ON FUNCTION public.guide_claim_question(uuid, integer) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.guide_claim_question(uuid, integer) TO service_role;

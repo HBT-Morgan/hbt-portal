@@ -1,0 +1,2 @@
+DROP TRIGGER IF EXISTS audit_session_pricing ON public.session_pricing;
+CREATE TRIGGER audit_session_pricing AFTER INSERT OR UPDATE ON public.session_pricing FOR EACH ROW EXECUTE FUNCTION public.audit_row_change();

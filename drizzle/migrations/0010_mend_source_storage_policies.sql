@@ -1,0 +1,4 @@
+CREATE POLICY "mend sources admin read" ON storage.objects FOR SELECT TO authenticated USING (bucket_id='mend-sources' AND public.is_org_admin(auth.uid(),((storage.foldername(name))[1])::uuid));
+CREATE POLICY "mend sources admin insert" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id='mend-sources' AND public.is_org_admin(auth.uid(),((storage.foldername(name))[1])::uuid));
+CREATE POLICY "mend sources admin update" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id='mend-sources' AND public.is_org_admin(auth.uid(),((storage.foldername(name))[1])::uuid)) WITH CHECK (bucket_id='mend-sources' AND public.is_org_admin(auth.uid(),((storage.foldername(name))[1])::uuid));
+CREATE POLICY "mend sources admin delete" ON storage.objects FOR DELETE TO authenticated USING (bucket_id='mend-sources' AND public.is_org_admin(auth.uid(),((storage.foldername(name))[1])::uuid));

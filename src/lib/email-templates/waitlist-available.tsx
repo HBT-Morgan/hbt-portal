@@ -1,0 +1,8 @@
+import React from 'react';
+import { Html, Head, Preview, Body, Container, Heading, Text, Button, Img } from '@react-email/components';
+import { HBT_LOGO_URL } from '@/lib/hbt';
+import type { TemplateEntry } from './registry';
+function WaitlistEmail({ name, therapist }: { name?: string; therapist?: string }) {
+  return <Html><Head/><Preview>A session time is available | Healing Broken Trust Portal</Preview><Body style={{ backgroundColor: '#ffffff', fontFamily: 'Public Sans, Arial, sans-serif', color: '#232742' }}><Container style={{ padding: '32px 24px' }}><Img src={HBT_LOGO_URL} width="180" alt="Healing Broken Trust Portal"/><Heading style={{ fontFamily: 'Newsreader, Georgia, serif' }}>A session time is available</Heading><Text>{name ? `Hi ${name},` : 'Hello,'}</Text><Text>A time is available with {therapist || 'your therapist'}. You joined their waiting list, so we wanted to let you know. Times are first come, first served. Booking uses one session credit.</Text><Button href="https://portal.healingbrokentrust.com/sessions" style={{ backgroundColor: '#c26b3f', color: '#ffffff', padding: '14px 24px', borderRadius: '8px' }}>Book now</Button><Text>Healing Broken Trust Portal</Text></Container></Body></Html>;
+}
+export const template = { component: WaitlistEmail, subject: 'A session time is available | Healing Broken Trust Portal', displayName: 'Waiting list availability', previewData: { name: 'Alex', therapist: 'Your therapist' } } satisfies TemplateEntry;

@@ -1,0 +1,7 @@
+CREATE TABLE public.free_tools_consents (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), org_id uuid NOT NULL REFERENCES public.organizations(id) ON DELETE CASCADE,user_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,phone text,sms_optin boolean NOT NULL DEFAULT false,sms_optin_at timestamptz,page_url text NOT NULL,created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.free_tools_consents TO authenticated; GRANT ALL ON public.free_tools_consents TO service_role;
+ALTER TABLE public.free_tools_consents ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "free tools consent own read" ON public.free_tools_consents FOR SELECT TO authenticated USING(user_id=auth.uid());
+CREATE OR REPLACE FUNCTION public.free_tools_payload_retention() RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN UPDATE public.free_tools_deliveries SET payload='{}',status='expired' WHERE created_at<now()-interval '7 days' AND payload<>'{}'::jsonb; END $$;
+REVOKE ALL ON FUNCTION public.free_tools_payload_retention() FROM PUBLIC,anon,authenticated;GRANT EXECUTE ON FUNCTION public.free_tools_payload_retention() TO service_role;
+SELECT cron.schedule('free-tools-payload-retention','31 3 * * *','SELECT public.free_tools_payload_retention()');
